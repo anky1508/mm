@@ -1,0 +1,141 @@
+Title: Implement Min, Max, Sum and Average operations using ParallelReduction
+
+#include <omp.h>
+#include <iostream>
+#include <chrono>
+using namespace std::chrono;
+using namespace std;
+
+// Display Array
+void displayArray(int nums[], int length)
+{
+    cout << "Nums: [";
+    for (int i = 0; i < length; i++) {
+        cout << nums[i];
+        if (i != length - 1)
+            cout << ", ";
+    }
+    cout << "]" << endl;
+}
+
+// Parallel Min Operation
+void minOperation(int nums[], int length)
+{
+    int minValue = nums[0];
+#pragma omp parallel for reduction(min : minValue)
+    for (int i = 0; i < length; i++) {
+        minValue = (nums[i] < minValue) ? nums[i] : minValue;
+    }
+    cout << "Min value: " << minValue << endl;
+}
+
+// Parallel Max Operation
+void maxOperation(int nums[], int length)
+{
+    int maxValue = nums[0];
+#pragma omp parallel for reduction(max : maxValue)
+    for (int i = 0; i < length; i++) {
+        maxValue = (nums[i] > maxValue) ? nums[i] : maxValue;
+    }
+    cout << "Max value: " << maxValue << endl;
+}
+
+// Parallel Sum Operation
+void sumOperation(int nums[], int length)
+{
+    int sum = 0;
+#pragma omp parallel for reduction(+ : sum)
+    for (int i = 0; i < length; i++) {
+        sum += nums[i];
+    }
+    cout << "Sum: " << sum << endl;
+}
+
+// Parallel Average Operation
+void avgOperation(int nums[], int length)
+{
+    float sum = 0;
+#pragma omp parallel for reduction(+ : sum)
+    for (int i = 0; i < length; i++) {
+        sum += nums[i];
+    }
+    cout << "Average: " << (sum / length) << endl;
+}
+
+// Main Function
+int main()
+{
+    int nums[] = {4, 6, 3, 2, 6, 7, 9, 2, 1, 6, 5};
+    int length = sizeof(nums) / sizeof(int);
+
+    auto start = high_resolution_clock::now();
+
+    displayArray(nums, length);
+    minOperation(nums, length);
+    maxOperation(nums, length);
+    sumOperation(nums, length);
+    avgOperation(nums, length);
+
+    auto stop = high_resolution_clock::now();
+    auto duration = duration_cast<microseconds>(stop - start);
+    cout << "\nExecution time: " << duration.count() << " microseconds" << endl;
+
+    return 0;
+}
+
+======================================================================
+
+Parallel Reduction.
+Here's a function-wise manual on how to understand and run the sample C++ program that 
+demonstrateshow to implement Min, Max, Sum, and Average operations using parallel reduction.
+1. Min_Reduction function
+• The function takes in a vector of integers as input and finds the minimum value in 
+thevector using parallel reduction.
+• The OpenMP reduction clause is used with the "min" operator to find the minimum 
+valueacross all threads.
+• The minimum value found by each thread is reduced to the overall minimum value of 
+theentire array.
+• The final minimum value is printed to the console.
+2. Max_Reduction function
+• The function takes in a vector of integers as input and finds the maximum value in 
+thevector using parallel reduction.
+• The OpenMP reduction clause is used with the "max" operator to find the maximum 
+valueacross all threads.
+• The maximum value found by each thread is reduced to the overall maximum value of 
+theentire array.
+• The final maximum value is printed to the console.
+3. Sum_Reduction function
+• The function takes in a vector of integers as input and finds the sum of all the values in 
+thevector using parallel reduction.
+• The OpenMP reduction clause is used with the "+" operator to find the sum across 
+allthreads.
+• The sum found by each thread is reduced to the overall sum of the entire array.
+• The final sum is printed to the console.
+4. Average_Reduction function
+• The function takes in a vector of integers as input and finds the average of all the 
+values inthe vector using parallel reduction.
+• The OpenMP reduction clause is used with the "+" operator to find the sum across 
+allthreads.
+• The sum found by each thread is reduced to the overall sum of the entire array.
+• The final sum is divided by the size of the array to find the average.
+• The final average value is printed to the console.
+5. Main Function
+• The function initializes a vector of integers with some values.
+• The function calls the min_reduction, max_reduction, sum_reduction, 
+andaverage_reduction functions on the input vector to find the corresponding values.
+• The final minimum, maximum, sum, and average values are printed to the console.
+6. Compiling and running the program
+Compile the program: You need to use a C++ compiler that supports OpenMP, such as
+g++ or clang. Open a terminal and navigate to the directory where your program is saved. 
+Then, compilethe program using the following command:
+This command compiles your program and creates an executable file named "program". The "-
+fopenmp" flag tells the compiler to enable OpenMP.
+Run the program: To run the program, simply type the name of the executable file in the 
+terminaland press Enter:
+Conclusion:
+We have implemented the Min, Max, Sum, and Average operations using parallel reduction 
+in C++ with OpenMP. Parallel reduction is a powerful technique that allows us to perform 
+these operations on large arrays more efficiently by dividing the work among multiple 
+threads running in parallel. We presented a code example that demonstrates the 
+implementation of theseoperations using parallel reduction in C++ with OpenMP. We also 
+provided a manual for running OpenMP programs on the Ubuntu platform.
